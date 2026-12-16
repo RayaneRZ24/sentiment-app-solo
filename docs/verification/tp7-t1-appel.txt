@@ -1,0 +1,12 @@
+cible : http://localhost:11434/v1  mod�le : llama3.2:1b  local : True
+
+appel 1 : Qu'est-ce que Docker Compose ?
+  Docker Compose est un outil de configuration pour cr�er et g�rer des conteneurs Docker. Il permet de d�finir des configurations de base pour les conteneurs, telles que les ports, les volumes et les services, et de les ex�cuter en parall�le.
+  latence 3.0 s, tokens {'prompt_tokens': 43, 'completion_tokens': 62}
+
+appel 2 : Qu'est-ce qu'un embedding ?
+  Un embedding est un processus de transformation de donn�es num�riques en repr�sentation spatiale, g�n�ralement utilis� dans les r�seaux de neurones pour repr�senter les donn�es de mani�re plus abstraite et plus facile � analyser.
+  latence 0.5 s, tokens {'prompt_tokens': 42, 'completion_tokens': 51}
+
+Code: 0
+Dur?e: 5.08s

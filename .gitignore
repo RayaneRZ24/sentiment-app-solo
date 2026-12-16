@@ -1,4 +1,4 @@
-# Environnement Python
+﻿# Environnement Python
 .venv/
 __pycache__/
 *.pyc
@@ -41,5 +41,10 @@ htmlcov/
 # TP5
 !data/avis_exemple.csv
 
-# TP7 : index vectoriel r?g?n?rable
+# TP7: local Chroma index (regenerable)
 data/chroma/
+
+# TP7 : corpus de cours et jeu de questions, index ignoré
+!data/corpus/
+!data/eval/
+!data/eval/*

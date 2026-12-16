@@ -1,6 +1,6 @@
 ﻿# sentiment-app-solo
 
-Travail individuel d'**Ahmed Rayane Ramzi** (@RayaneRZ24), adapté le 28 octobre 2026 à la consigne de travail en solo. Étape actuelle : **TP6 et compléments du 2 novembre — application client 0.6.1**, vérifiés le 4 novembre 2026.
+Travail individuel d’Ahmed Rayane Ramzi (@RayaneRZ24), reprise solo du projet de binôme. Étape actuelle : **TP7 — RAG local, vérifié le 16 décembre 2026**. Les TP1–TP6 et l’application client 0.6.1 sont conservés.
 
 [Voir les captures par TP](#captures-tp1-tp6)
 
@@ -27,6 +27,25 @@ Bilan de la suite : **137 passed, 4 xfailed**, couverture API **97,59 %**. Les q
 
 Le paquet a été installé et utilisé dans un environnement neuf hors dépôt, sans outils de développement : [preuve d’installation](docs/verification/client-installation-externe.json). Les deux graphiques, l’export CSV, l’abstention et le refus d’un fichier illisible ont été vérifiés dans un navigateur sur cette installation. La [CI de la livraison](https://github.com/RayaneRZ24/sentiment-app-solo/actions/runs/41876000516) a aussi réussi l’installation sur Linux. [Historique des cinq validations](docs/verification/complements-checkpoints-ci.json).
 
+## TP7 — assistant RAG local
+
+Le dépôt contient l’API du TP3, le classifieur des TP1–TP5 et la livraison Docker du TP6, auxquels s’ajoutent le TP7 : index Chroma local, recherche de passages, citations vérifiées, abstention hors corpus, API `/v1/rag`, interface Streamlit et tests. Le corpus de démonstration contient les supports TP6/TP7.
+
+- [Rapport TP7 et réponses aux questions](docs/RAPPORT_TP7.md)
+- [Guide de réalisation TP7](TP7_marche_a_suivre.md) et [pré-requis](TP7_prerequis.md)
+- [Résultats de vérification](docs/verification/)
+
+Pour lancer le RAG sous Windows, installer Ollama, télécharger `qwen2.5:3b` (ou `llama3.2:1b` si la mémoire est limitée), copier `.env.example` vers `.env`, puis :
+
+```powershell
+Copy-Item .env.example .env
+python -m pip install -r requirements-rag.txt
+python -m rag.ingest --vider
+uvicorn api.main:app --reload
+```
+
+L’API RAG est disponible sur `/docs`; l’interface TP7 se lance avec `streamlit run ui/rag_app.py`. `data/chroma/` est généré localement et ignoré par Git. Le Docker du TP6 reste l’image de l’application de sentiment ; le TP7 utilise Ollama local dans l’environnement de développement.
+
 ## Origine du code
 
 Ce dépôt réutilise le code du [projet de binôme](https://github.com/OthmaneW37/OthmaneMoussawi-A---AhmedRayaneRamzi-B), référence `ff79dc84d25fe76e84f79b8348ba8c49ff585b57`, ainsi que les kits étudiants d'A. Larhlimi. Les contributions antérieures d'Othmane Moussawi et d'Ahmed Rayane Ramzi sont reconnues : cette reprise ne revendique pas une écriture entièrement nouvelle du code. Le nouvel historique décrit les adaptations et les vérifications individuelles réellement réalisées, dans l'ordre des TP.
@@ -48,7 +67,7 @@ python -m pytest -q
 
 `requirements.txt` contient les dépendances nécessaires aux TP atteints, sans installer les bibliothèques des semaines futures. `requirements.lock` conserve les versions du poste Windows. Le modèle et les données générées ne sont jamais commités.
 
-Les résultats de chaque TP sont conservés dans [le journal solo](docs/journal-tp1-tp6.md) et dans `docs/verification/`. Chaque étape validée possède son repère Git (`tp1-valide` à `tp5-valide`, puis `v0.6.0`) et sa propre exécution GitHub Actions.
+Résultats TP1–TP6 : [journal solo](docs/journal-tp1-tp6.md). Résultats TP7 : [rapport](docs/RAPPORT_TP7.md) et preuves dans `docs/verification/`.
 
 ```powershell
 git log --oneline -20
@@ -433,4 +452,3 @@ Les images de navigateur montrent l’application ou l’API. Les autres images 
 </details>
 
 <!-- captures-tp:end -->
-

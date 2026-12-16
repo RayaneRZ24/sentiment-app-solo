@@ -1,4 +1,4 @@
-"""Tests d'intégration : l'API telle qu'elle tourne vraiment (TP4, étape D).
+﻿"""Tests d'intégration : l'API telle qu'elle tourne vraiment (TP4, étape D).
 
 Les tests du TP3 vérifient des réponses ; ceux-ci vérifient le démarrage de l'API
 et son comportement quand le modèle manque ou tombe en panne.
@@ -26,16 +26,16 @@ def test_demarrage_reel_charge_le_modele():
 def test_modele_absent_refuse_demarrage(monkeypatch, tmp_path):
     from fastapi.testclient import TestClient
 
-    import predict
+    from api import model as api_model
     from api.main import app
 
-    predict.charger_modele.cache_clear()
-    monkeypatch.setattr(predict, "MODELE", tmp_path / "absent.joblib")
+    api_model.charger_modele.cache_clear()
+    monkeypatch.setattr(api_model, "MODEL_PATH", tmp_path / "absent.joblib")
     try:
         with pytest.raises(FileNotFoundError), TestClient(app):
             pass
     finally:
-        predict.charger_modele.cache_clear()
+        api_model.charger_modele.cache_clear()
 
 
 @pytest.mark.parametrize("route", ["/health", "/predict"])
@@ -71,20 +71,21 @@ def test_panne_modele_repond_500_sans_detail_interne(monkeypatch, erreur):
     assert "bug interne" not in reponse.text
 
 
-def test_classes_inconnues_refusees(monkeypatch):
+@pytest.mark.parametrize("route", ["/health", "/predict"])
+def test_classes_inconnues_refusees(monkeypatch, route):
     import joblib
     from fastapi.testclient import TestClient
 
-    import predict
+    from api import model as api_model
     from api.main import app
 
     class ModeleIncompatible:
         classes_ = ["negative", "neutre", "positive"]
 
-    predict.charger_modele.cache_clear()
+    api_model.charger_modele.cache_clear()
     monkeypatch.setattr(joblib, "load", lambda chemin: ModeleIncompatible())
     try:
         with pytest.raises(ValueError, match="classes"), TestClient(app):
             pass
     finally:
-        predict.charger_modele.cache_clear()
+        api_model.charger_modele.cache_clear()
