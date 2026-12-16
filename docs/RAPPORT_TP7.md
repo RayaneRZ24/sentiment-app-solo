@@ -51,7 +51,7 @@ Les sorties détaillées se trouvent dans [`docs/verification/`](verification/).
 ## Tests et état du corpus
 
 - `python -m pytest -q tests/test_rag.py` : **17 passed**.
-- `python -m pytest -q` : **175 passed, 4 xfailed** (les xfails sont les cas connus du jeu d’or TP4).
+- `python -m pytest -q` : **176 passed, 4 xfailed** (les xfails sont les cas connus du jeu d’or TP4).
 - Couverture API : **97 %**, au-dessus du seuil CI de 95 %.
 - Ruff, mypy API et pre-commit : réussis.
 - Test UI/API de bout en bout : **26/26 vérifications réussies**.

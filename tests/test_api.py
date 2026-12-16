@@ -56,3 +56,19 @@ def test_predict_texte_vide_422(client):
 def test_predict_champ_manquant_422(client):
     assert client.post("/predict", json={}).status_code == 422
     assert client.post("/predict", json={"text": 42}).status_code == 422
+
+
+def test_routeur_rag_optionnel_si_dependances_de_developpement_absentes(monkeypatch):
+    import builtins
+
+    from api import main
+
+    import_reel = builtins.__import__
+
+    def import_sans_rag(name, globals=None, locals=None, fromlist=(), level=0):
+        if name == "api.rag_router":
+            raise ModuleNotFoundError("No module named 'rag'", name="rag")
+        return import_reel(name, globals, locals, fromlist, level)
+
+    monkeypatch.setattr(builtins, "__import__", import_sans_rag)
+    assert main._charger_routeur_rag() is None

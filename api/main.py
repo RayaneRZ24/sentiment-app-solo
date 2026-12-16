@@ -7,12 +7,25 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.model import SentimentClassifier, load_model
-from api.rag_router import router as rag_router
 from api.schemas import ApiPrediction, HealthResponse, PredictRequest, PredictResponse
+
+
+def _charger_routeur_rag() -> APIRouter | None:
+    """Le paquet client peut tourner sans installer les d?pendances de d?veloppement TP7."""
+    try:
+        from api.rag_router import router
+    except ModuleNotFoundError as exc:
+        if exc.name not in {"rag", "rag.schemas"}:
+            raise
+        return None
+    return router
+
+
+rag_router: APIRouter | None = _charger_routeur_rag()
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("sentiment_api")
@@ -45,7 +58,8 @@ app.add_middleware(
 )
 
 
-app.include_router(rag_router)
+if rag_router is not None:
+    app.include_router(rag_router)
 
 
 def _classifier() -> SentimentClassifier:
