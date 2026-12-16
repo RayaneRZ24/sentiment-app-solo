@@ -1,4 +1,4 @@
-# sentiment-app-solo
+﻿# sentiment-app-solo
 
 Travail individuel d'**Ahmed Rayane Ramzi** (@RayaneRZ24), adapté le 28 octobre 2026 à la consigne de travail en solo. Étape actuelle : **TP6 et compléments du 2 novembre — application client 0.6.1**, vérifiés le 4 novembre 2026.
 
@@ -433,3 +433,4 @@ Les images de navigateur montrent l’application ou l’API. Les autres images 
 </details>
 
 <!-- captures-tp:end -->
+

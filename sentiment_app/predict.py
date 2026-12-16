@@ -1,10 +1,5 @@
 #!/usr/bin/env python
-"""Prédiction unitaire : la fonction que l'API de la semaine 3 appellera.
-
-Usage :
-  python src/predict.py "Livraison rapide, très satisfait"
-  >>> from predict import predict ; predict("texte")
-"""
+"""Pr?diction unitaire avec mod?le configurable pour le d?p?t ou le conteneur."""
 import os
 import sys
 from functools import lru_cache
@@ -15,29 +10,24 @@ import joblib
 
 RACINE = Path(__file__).resolve().parents[1]
 
-
 def chemin_modele() -> Path:
-    """Modèle indiqué par SENTIMENT_MODELE, sinon celui entraîné dans le dépôt."""
-    return Path(os.environ.get("SENTIMENT_MODELE") or RACINE / "models" / "sentiment.joblib")
-
+    """MODEL_PATH est la configuration Docker ; SENTIMENT_MODELE garde la compatibilit? client."""
+    valeur = os.environ.get("MODEL_PATH") or os.environ.get("SENTIMENT_MODELE")
+    return Path(valeur) if valeur else RACINE / "models" / "sentiment.joblib"
 
 MODELE = chemin_modele()
-
 ModelLabel = Literal["negative", "positive"]
-
 
 class Prediction(TypedDict):
     label: ModelLabel
     score: float
 
-
 @lru_cache(maxsize=1)
 def charger_modele():
-    """Chargé une seule fois par processus, pas à chaque appel."""
+    """Charge le mod?le une seule fois par processus."""
     if not MODELE.exists():
-        raise FileNotFoundError(f"modèle introuvable : {MODELE}. Indiquez le chemin du modèle fourni dans SENTIMENT_MODELE.")
+        raise FileNotFoundError(f"mod?le introuvable : {MODELE}. Indiquez MODEL_PATH ou SENTIMENT_MODELE.")
     return joblib.load(MODELE)
-
 
 def predict(texte: str) -> Prediction:
     """Renvoie {'label': 'positive'|'negative', 'score': float}."""
@@ -48,7 +38,6 @@ def predict(texte: str) -> Prediction:
     score = float(pipeline.predict_proba([texte]).max())
     return {"label": etiquette, "score": round(score, 4)}
 
-
 def main() -> int:
     if len(sys.argv) < 2:
         print(__doc__)
@@ -56,7 +45,6 @@ def main() -> int:
     resultat = predict(" ".join(sys.argv[1:]))
     print(f"{resultat['label']} (confiance {resultat['score']:.0%})")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

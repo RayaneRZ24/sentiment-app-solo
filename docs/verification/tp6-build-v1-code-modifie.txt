@@ -1,0 +1,143 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.v1
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile.v1
+#1 transferring dockerfile: 363B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11.9-slim-bookworm
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 244B 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.11.9-slim-bookworm@sha256:8fb099199b9f2d70342674bd9dbccd3ed03a258f26bbd1d556822c6dfc60c317
+#5 resolve docker.io/library/python:3.11.9-slim-bookworm@sha256:8fb099199b9f2d70342674bd9dbccd3ed03a258f26bbd1d556822c6dfc60c317 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 6.99kB 0.1s done
+#4 DONE 0.1s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY . .
+#7 DONE 0.9s
+
+#8 [4/4] RUN pip install --no-cache-dir -r requirements-api.txt
+#8 3.163 Collecting fastapi==0.115.* (from -r requirements-api.txt (line 2))
+#8 3.376   Downloading fastapi-0.115.14-py3-none-any.whl.metadata (27 kB)
+#8 3.504 Collecting uvicorn==0.30.* (from uvicorn[standard]==0.30.*->-r requirements-api.txt (line 3))
+#8 3.550   Downloading uvicorn-0.30.6-py3-none-any.whl.metadata (6.6 kB)
+#8 3.960 Collecting pydantic==2.9.* (from -r requirements-api.txt (line 4))
+#8 3.986   Downloading pydantic-2.9.2-py3-none-any.whl.metadata (149 kB)
+#8 4.024      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 149.4/149.4 kB 4.5 MB/s eta 0:00:00
+#8 4.233 Collecting scikit-learn==1.5.* (from -r requirements-api.txt (line 5))
+#8 4.257   Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+#8 4.322 Collecting joblib==1.4.* (from -r requirements-api.txt (line 6))
+#8 4.355   Downloading joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+#8 4.505 Collecting starlette<0.47.0,>=0.40.0 (from fastapi==0.115.*->-r requirements-api.txt (line 2))
+#8 4.534   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+#8 4.643 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.*->-r requirements-api.txt (line 2))
+#8 4.665   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 4.731 Collecting click>=7.0 (from uvicorn==0.30.*->uvicorn[standard]==0.30.*->-r requirements-api.txt (line 3))
+#8 4.752   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 4.791 Collecting h11>=0.8 (from uvicorn==0.30.*->uvicorn[standard]==0.30.*->-r requirements-api.txt (line 3))
+#8 4.822   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 4.868 Collecting annotated-types>=0.6.0 (from pydantic==2.9.*->-r requirements-api.txt (line 4))
+#8 4.897   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 6.880 Collecting pydantic-core==2.23.4 (from pydantic==2.9.*->-r requirements-api.txt (line 4))
+#8 6.903   Downloading pydantic_core-2.23.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+#8 7.437 Collecting numpy>=1.19.5 (from scikit-learn==1.5.*->-r requirements-api.txt (line 5))
+#8 7.459   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#8 7.870 Collecting scipy>=1.6.0 (from scikit-learn==1.5.*->-r requirements-api.txt (line 5))
+#8 7.894   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#8 7.900      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 19.1 MB/s eta 0:00:00
+#8 7.957 Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.*->-r requirements-api.txt (line 5))
+#8 7.983   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#8 8.085 Collecting httptools>=0.5.0 (from uvicorn[standard]==0.30.*->-r requirements-api.txt (line 3))
+#8 8.103   Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#8 8.149 Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.30.*->-r requirements-api.txt (line 3))
+#8 8.171   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#8 8.269 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.30.*->-r requirements-api.txt (line 3))
+#8 8.301   Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#8 8.416 Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0 (from uvicorn[standard]==0.30.*->-r requirements-api.txt (line 3))
+#8 8.451   Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#8 8.758 Collecting watchfiles>=0.13 (from uvicorn[standard]==0.30.*->-r requirements-api.txt (line 3))
+#8 8.776   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#8 9.177 Collecting websockets>=10.4 (from uvicorn[standard]==0.30.*->-r requirements-api.txt (line 3))
+#8 9.205   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#8 9.354 Collecting anyio<5,>=3.6.2 (from starlette<0.47.0,>=0.40.0->fastapi==0.115.*->-r requirements-api.txt (line 2))
+#8 9.380   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 9.480 Collecting idna>=2.8 (from anyio<5,>=3.6.2->starlette<0.47.0,>=0.40.0->fastapi==0.115.*->-r requirements-api.txt (line 2))
+#8 9.509   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#8 9.560 Downloading fastapi-0.115.14-py3-none-any.whl (95 kB)
+#8 9.569    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.5/95.5 kB 19.5 MB/s eta 0:00:00
+#8 9.603 Downloading uvicorn-0.30.6-py3-none-any.whl (62 kB)
+#8 9.609    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 24.5 MB/s eta 0:00:00
+#8 9.638 Downloading pydantic-2.9.2-py3-none-any.whl (434 kB)
+#8 9.686    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 434.9/434.9 kB 9.5 MB/s eta 0:00:00
+#8 9.710 Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.3 MB)
+#8 11.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 5.9 MB/s eta 0:00:00
+#8 11.97 Downloading joblib-1.4.2-py3-none-any.whl (301 kB)
+#8 12.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 301.8/301.8 kB 9.7 MB/s eta 0:00:00
+#8 12.03 Downloading pydantic_core-2.23.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#8 12.35    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 6.4 MB/s eta 0:00:00
+#8 12.38 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 12.40 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 12.42    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 8.9 MB/s eta 0:00:00
+#8 12.45 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 12.48 Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+#8 12.57    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 6.2 MB/s eta 0:00:00
+#8 12.59 Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+#8 15.45    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 5.8 MB/s eta 0:00:00
+#8 15.47 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#8 15.50 Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+#8 15.63    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.8/828.8 kB 6.3 MB/s eta 0:00:00
+#8 15.65 Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#8 21.67    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 6.0 MB/s eta 0:00:00
+#8 21.70 Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+#8 21.71    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.0/72.0 kB 7.4 MB/s eta 0:00:00
+#8 21.74 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#8 21.76 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 21.77    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 15.9 MB/s eta 0:00:00
+#8 21.79 Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+#8 22.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 6.2 MB/s eta 0:00:00
+#8 22.45 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#8 22.52    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 7.0 MB/s eta 0:00:00
+#8 22.57 Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#8 22.60    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 8.5 MB/s eta 0:00:00
+#8 22.63 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 22.64    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 16.5 MB/s eta 0:00:00
+#8 22.67 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 22.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 6.1 MB/s eta 0:00:00
+#8 23.27 Installing collected packages: websockets, uvloop, typing-extensions, threadpoolctl, pyyaml, python-dotenv, numpy, joblib, idna, httptools, h11, click, annotated-types, uvicorn, scipy, pydantic-core, anyio, watchfiles, starlette, scikit-learn, pydantic, fastapi
+#8 33.59 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.14 h11-0.16.0 httptools-0.9.0 idna-3.22 joblib-1.4.2 numpy-2.4.6 pydantic-2.9.2 pydantic-core-2.23.4 python-dotenv-1.2.4 pyyaml-6.0.5 scikit-learn-1.5.2 scipy-1.17.1 starlette-0.46.2 threadpoolctl-3.8.0 typing-extensions-4.16.0 uvicorn-0.30.6 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
+#8 33.59 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 33.79 
+#8 33.79 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#8 33.79 [notice] To update, run: pip install --upgrade pip
+#8 DONE 35.4s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 12.4s done
+#9 exporting manifest sha256:c65502478fa6b7532d6e37e5775d89ae3df9e69a8165020080f960811b18567e 0.0s done
+#9 exporting config sha256:8d8f204dce485acaa0f223b05e34e52398d7c184099175a1155f6bf87c3e9836 0.0s done
+#9 exporting attestation manifest sha256:a3a0f57a74022fe67b1bfe972b84f68f4cac5dca3f815477c2662fdd09c61770 0.0s done
+#9 exporting manifest list sha256:97eb25d3bafa635b308a38998ce242a42f06fded53be2f7d7c16b3b2d324d411
+#9 exporting manifest list sha256:97eb25d3bafa635b308a38998ce242a42f06fded53be2f7d7c16b3b2d324d411 0.0s done
+#9 naming to docker.io/library/sentiment-api:v1 done
+#9 unpacking to docker.io/library/sentiment-api:v1
+#9 unpacking to docker.io/library/sentiment-api:v1 3.1s done
+#9 DONE 15.8s
+
+Code de sortie : 0
+Dur?e murale : 53.98 s
